@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:syncfusion="clr-namespace:Syncfusion.Maui.DataGrid;assembly=Syncfusion.Maui.DataGrid"
+             x:Class="MauiDataGridSample.MainPage"
+             Title="Orders">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="12" RowSpacing="10">
+
+        <!-- Input for the new order -->
+        <Entry Grid.Row="0"
+               x:Name="CustomerEntry"
+               Placeholder="Customer name for a new order" />
+
+        <!-- Action buttons -->
+        <FlexLayout Grid.Row="1" Wrap="Wrap" JustifyContent="SpaceEvenly" AlignItems="Center">
+            <Button Text="Add Order" Clicked="OnAddClicked" Margin="4" />
+            <Button Text="Delete Selected" Clicked="OnDeleteClicked" Margin="4" />
+            <Button Text="Sort by Customer" Clicked="OnSortClicked" Margin="4" />
+            <Button Text="Reset" Clicked="OnResetClicked" Margin="4" />
+        </FlexLayout>
+
+        <Label Grid.Row="2"
+               x:Name="StatusLabel"
+               Text="Select a row, or add a new order."
+               FontSize="14"
+               TextColor="Gray" />
+
+        <!-- DataGrid -->
+        <syncfusion:SfDataGrid Grid.Row="3"
+                               x:Name="OrdersGrid"
+                               AutoGenerateColumns="False"
+                               SelectionMode="Single"
+                               AllowSorting="True"
+                               ColumnWidthMode="Auto">
+            <syncfusion:SfDataGrid.Columns>
+                <syncfusion:DataGridTextColumn MappingName="OrderID" HeaderText="Order ID" />
+                <syncfusion:DataGridTextColumn MappingName="Customer" HeaderText="Customer" />
+                <syncfusion:DataGridTextColumn MappingName="CustomerID" HeaderText="Customer ID" />
+                <syncfusion:DataGridTextColumn MappingName="ShipCountry" HeaderText="Country" />
+                <syncfusion:DataGridTextColumn MappingName="ShipCity" HeaderText="City" />
+            </syncfusion:SfDataGrid.Columns>
+        </syncfusion:SfDataGrid>
+
+    </Grid>
+
+</ContentPage>
